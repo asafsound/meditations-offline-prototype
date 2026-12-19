@@ -1,0 +1,23 @@
+[
+  {
+    "id": "morning",
+    "title": "מדיטציית בוקר",
+    "subtitle": "להתחיל את היום מהמקום הנכון",
+    "src": "audio/sample-morning.m4a",
+    "duration": 120
+  },
+  {
+    "id": "breath",
+    "title": "נשימה לשקט פנימי",
+    "subtitle": "כמה דקות של חזרה הביתה",
+    "src": "audio/sample-breath.m4a",
+    "duration": 150
+  },
+  {
+    "id": "night",
+    "title": "לפני השינה",
+    "subtitle": "לשחרר את היום ולנוח",
+    "src": "audio/sample-night.m4a",
+    "duration": 180
+  }
+]

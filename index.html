@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>מדיטציות עם ד״ר חן רפסון הראל</title>
+  <meta name="description" content="האזנה למדיטציות של ד״ר חן רפסון הראל, גם בלי חיבור לאינטרנט">
+  <meta name="theme-color" content="#791859">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="מדיטציות חן">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="icons/butterfly.png" alt="" width="56" height="56">
+    <div>
+      <p class="eyebrow">מדיטציות עם</p>
+      <h1>ד״ר חן רפסון הראל</h1>
+    </div>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <section id="install" class="install" hidden>
+    <p id="installText"></p>
+    <button id="installBtn" class="btn btn-solid" hidden>התקנה במסך הבית</button>
+  </section>
+
+  <main>
+    <p class="intro">שומרים מדיטציה פעם אחת, ואז אפשר להאזין לה בכל מקום: בטיסה, בטבע, או כשאין קליטה.</p>
+    <ul id="list" class="list"></ul>
+    <p id="storage" class="storage"></p>
+    <p class="note">אב־טיפוס לבדיקה. הקטעים כאן הם צלילים לדוגמה, לא מדיטציות אמיתיות.</p>
+  </main>
+
+  <footer id="player" class="player" hidden>
+    <div class="player-info">
+      <p id="nowTitle" class="now-title"></p>
+      <p id="nowSource" class="now-source"></p>
+    </div>
+    <div class="timeline" dir="ltr">
+      <span id="cur" class="time">0:00</span>
+      <input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="מיקום בהקלטה">
+      <span id="dur" class="time">0:00</span>
+    </div>
+    <div class="controls" dir="ltr">
+      <button id="back" class="icon-btn" aria-label="15 שניות אחורה">−15</button>
+      <button id="play" class="play-btn" aria-label="הפעלה">
+        <svg id="icPlay" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg id="icPause" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <button id="fwd" class="icon-btn" aria-label="15 שניות קדימה">+15</button>
+    </div>
+  </footer>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+:root {
+  --plum: #791859;
+  --plum-dark: #5c1244;
+  --plum-soft: #f3e6ee;
+  --bg: #fbf7f3;
+  --card: #ffffff;
+  --ink: #2b2230;
+  --muted: #6f6470;
+  --line: #ece3e8;
+  --ok: #2f7d5b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Assistant", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) 0 calc(190px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; }
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.logo { width: 56px; height: 56px; object-fit: contain; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 15px; }
+h1 { margin: 2px 0 0; color: var(--plum); font-size: 26px; font-weight: 600; }
+
+.status {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 20px;
+}
+.status.offline { color: var(--plum); font-weight: 600; }
+
+.install {
+  max-width: 600px;
+  margin: 10px auto 0;
+  padding: 14px 16px;
+  background: var(--plum-soft);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.install p { margin: 0 0 8px; }
+.install p:last-child { margin: 0; }
+
+main { max-width: 640px; margin: 0 auto; padding: 8px 20px; }
+.intro { font-size: 17px; line-height: 1.6; margin: 10px 0 18px; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  align-items: center;
+}
+.card.playing { border-color: var(--plum); box-shadow: 0 0 0 2px var(--plum-soft); }
+.card.unavailable { opacity: .55; }
+.card-play {
+  grid-row: span 2;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: var(--plum);
+  color: #fff;
+  display: grid; place-items: center;
+}
+.card-play:disabled { background: #b9aab3; cursor: default; }
+.card h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.card .sub { margin: 0; color: var(--muted); font-size: 15px; }
+.card-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.meta { color: var(--muted); font-size: 14px; margin-inline-end: auto; }
+.saved { color: var(--ok); font-size: 14px; font-weight: 600; }
+
+.btn {
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 15px;
+  border: 1.5px solid var(--plum);
+  background: transparent;
+  color: var(--plum);
+}
+.btn-solid { background: var(--plum); color: #fff; }
+.btn-quiet { border-color: var(--line); color: var(--muted); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.progress {
+  flex: 1 1 120px;
+  height: 8px;
+  background: var(--plum-soft);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress > span { display: block; height: 100%; width: 0; background: var(--plum); transition: width .15s; }
+
+.storage, .note { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.note { margin-top: 4px; }
+
+.player {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(60, 20, 45, .08);
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+}
+.player > * { max-width: 600px; margin-inline: auto; }
+.player-info { text-align: center; }
+.now-title { margin: 0; font-weight: 600; font-size: 17px; }
+.now-source { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.timeline { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.timeline input { flex: 1; accent-color: var(--plum); }
+.time { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); min-width: 38px; text-align: center; }
+.controls { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: 4px; }
+.icon-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+.play-btn {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: var(--plum);
+  color: #fff;
+  display: grid; place-items: center;
+}
+.play-btn:active, .card-play:active { background: var(--plum-dark); }
+
+/* The hidden attribute does not hide SVG elements on its own. */
+[hidden] { display: none !important; }
